@@ -307,3 +307,28 @@ html:has(.videoPlayerContainer) .appfooter {
   box-shadow: none !important;
   border-color: transparent !important;
 }
+
+
+/* ---------- Now Playing screen: reposition header red line ----------
+   The line is drawn at a fixed distance from the TOP of the screen.
+   Change --vv-osd-line-top to move it:  smaller = higher, bigger = lower.
+   (Try 5vh, 6vh, 7.5vh, 9vh ... ) Plain selectors only, for Tizen/webOS. */
+.skinHeader.osdHeader,
+.osdHeader {
+  --vv-osd-line-top: 11.5vh;
+  border-bottom: 0 none !important;
+  box-shadow: none !important;
+}
+.osdHeader::before { display: none !important; }
+.osdHeader::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--vv-osd-line-top);
+  height: 2px;
+  background: var(--vv-red);
+  box-shadow: 0 0 10px rgba(228, 22, 58, 0.6);
+  pointer-events: none;
+}
