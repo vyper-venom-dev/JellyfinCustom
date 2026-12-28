@@ -315,7 +315,7 @@ html:has(.videoPlayerContainer) .appfooter {
    (Try 5vh, 6vh, 7.5vh, 9vh ... ) Plain selectors only, for Tizen/webOS. */
 .skinHeader.osdHeader,
 .osdHeader {
-  --vv-osd-line-top: 11.5vh;
+  --vv-osd-line-top: 9vh;
   border-bottom: 0 none !important;
   box-shadow: none !important;
 }
