@@ -332,3 +332,8 @@ html:has(.videoPlayerContainer) .appfooter {
   box-shadow: 0 0 10px rgba(228, 22, 58, 0.6);
   pointer-events: none;
 }
+/* Now Playing: move bottom controls lower */
+.videoOsdBottom .osdControls {
+  -webkit-transform: translateY(4vh);
+  transform: translateY(5vh);
+}
