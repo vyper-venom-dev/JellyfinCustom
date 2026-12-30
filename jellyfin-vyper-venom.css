@@ -337,3 +337,7 @@ html:has(.videoPlayerContainer) .appfooter {
   -webkit-transform: translateY(4vh);
   transform: translateY(5vh);
 }
+/* Now Playing: move top bar and line higher */
+.skinHeader.osdHeader {
+  top: -3vh !important;
+}
