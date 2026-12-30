@@ -339,5 +339,5 @@ html:has(.videoPlayerContainer) .appfooter {
 }
 /* Now Playing: move top bar and line higher */
 .skinHeader.osdHeader {
-  top: -3vh !important;
+  top: -4vh !important;
 }
