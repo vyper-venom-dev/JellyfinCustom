@@ -332,14 +332,23 @@ html:has(.videoPlayerContainer) .appfooter {
   box-shadow: 0 0 10px rgba(228, 22, 58, 0.6);
   pointer-events: none;
 }
-/* Now Playing: move bottom controls lower */
-.videoOsdBottom .osdControls {
+/* Now Playing: the original offsets were tuned for TV only.
+   Native desktop/mobile positions must not be shifted offscreen. */
+.layout-tv .videoOsdBottom .osdControls {
   -webkit-transform: translateY(4vh);
   transform: translateY(5vh);
 }
-/* Now Playing: move top bar and line higher */
-.skinHeader.osdHeader {
+.layout-tv .skinHeader.osdHeader {
   top: -4vh !important;
+}
+/* Desktop/mobile: keep the accent just under the native header row.
+   Jellyfin owns the control visibility, layout and auto-hide state. */
+html:not(.layout-tv) .osdHeader {
+  --vv-osd-line-top: 3.5em;
+}
+html:not(.layout-tv) .videoOsdBottom .osdControls {
+  -webkit-transform: none;
+  transform: none;
 }
 
 /* ========== Editorial look (overrides the above) ========== */
