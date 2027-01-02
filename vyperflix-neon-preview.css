@@ -762,3 +762,54 @@ html:has(.videoPlayerContainer) .appfooter {
   background: linear-gradient(110deg,#a50c29,#ef2549 70%,#a2008a) !important;
   box-shadow: 0 0 14px rgba(200,16,46,.4);
 }
+
+/* ===== Preview 6 — Samsung/TV layout compatibility ===== */
+
+/* Preserve native remote focus geometry; recolour the standard Jellyfin
+   secondary accent and the older web-client's explicit focus styles. */
+.layout-tv {
+  --jf-palette-secondary-main: #ff3558;
+  --jf-palette-secondary-contrastText: #fff;
+}
+.layout-tv .card:focus .cardBox.visualCardBox,
+.layout-tv .card:focus .cardBox:not(.visualCardBox) .cardScalable {
+  border-color: #ff3558 !important;
+}
+.layout-tv .paper-icon-button-light.show-focus:focus,
+.layout-tv .videoOsdBottom .paper-icon-button-light:focus,
+.layout-tv .osdHeader .paper-icon-button-light:focus {
+  color: #ff6680 !important;
+}
+
+/* Compact TV hero: plain sizing and explicit asset URLs are compatible
+   with older TV WebKit/Chromium engines that reject min()/clamp()/calc().
+   Does not change desktop/mobile or the existing TV OSD positions. */
+.layout-tv #homeTab .homeSectionsContainer::before {
+  content: "";
+  display: block;
+  height: 17vh;
+  min-height: 0;
+  margin: .6em 3.3vw 1em;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  background-color: #0c0c0d;
+  background-image:
+    url("./assets/01-vyperflix-header-logo.png"),
+    linear-gradient(180deg,#0c0c0d 0%,transparent 15%,transparent 80%,#0c0c0d 100%),
+    linear-gradient(90deg,#0c0c0d 0%,rgba(12,12,13,.92) 12%,transparent 45%),
+    url("./assets/03-vyperflix-cinematic-background.jpg");
+  background-position: left 7% center,center,right center,right center;
+  background-size: auto 80%,100% 100%,51vh 100%,auto 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+/* Older legacy logo slot, only when Jellyfin actually shows this slot. */
+.layout-tv .skinHeader:not(.osdHeader) .pageTitleWithLogo {
+  background-image: url("./assets/01-vyperflix-header-logo.png") !important;
+  background-position: left center !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  width: 10em !important;
+  min-height: 2em;
+}
