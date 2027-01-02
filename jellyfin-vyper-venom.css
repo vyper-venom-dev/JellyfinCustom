@@ -341,3 +341,38 @@ html:has(.videoPlayerContainer) .appfooter {
 .skinHeader.osdHeader {
   top: -4vh !important;
 }
+
+/* ========== Editorial look (overrides the above) ========== */
+:root {
+  --vv-red: #c8102e; --vv-red-bright: #ff2846; --vv-maroon: #5c1220;
+  --vv-blue: #8f0f24; --vv-blue-glow: #e0566a;
+  --vv-navy: #0c0c0d; --vv-navy-2: #101011; --vv-navy-3: #151517;
+  --vv-text: #f2efea; --vv-text-dim: #98949a; --vv-radius: 0px;
+  --vv-line: linear-gradient(90deg, #EB0000, #95008A, #3300FC);
+}
+.backgroundContainer.withBackdrop:not(.transparentDocument) { background-color: rgba(12, 12, 13, 0.86); }
+
+.skinHeader:not(.osdHeader),
+.skinHeader.semiTransparent:not(.osdHeader) {
+  background: #0c0c0d !important;
+  border-top: 2px solid; border-bottom: 2px solid;
+  -webkit-border-image: var(--vv-line) 1; border-image: var(--vv-line) 1;
+  box-shadow: none;
+}
+.osdHeader::after { background: var(--vv-line); box-shadow: 0 0 10px #95008A; }
+
+
+/* Box art: crimson frame, cut corners */
+.cardBox {
+  background: #131315;
+  border: 1px solid rgba(200, 16, 46, 0.55);
+  -webkit-clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+.cardBox:hover, .card:focus .cardBox {
+  border-color: var(--vv-red-bright);
+  box-shadow: inset 0 0 0 2px var(--vv-red-bright);
+}
+.cardFooter, .cardBox > .cardText { padding-left: 10px; text-align: left !important; }
+.itemProgressBarForeground { background: var(--vv-line) !important; }
+.playedIndicator, .countIndicator { border-radius: 0; }
