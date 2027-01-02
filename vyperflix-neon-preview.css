@@ -315,7 +315,7 @@ html:has(.videoPlayerContainer) .appfooter {
    (Try 5vh, 6vh, 7.5vh, 9vh ... ) Plain selectors only, for Tizen/webOS. */
 .skinHeader.osdHeader,
 .osdHeader {
-  --vv-osd-line-top: 9vh;
+  --vv-osd-line-top: 3.5em;
   border-bottom: 0 none !important;
   box-shadow: none !important;
 }
@@ -343,12 +343,8 @@ html:has(.videoPlayerContainer) .appfooter {
 }
 /* Desktop/mobile: keep the accent just under the native header row.
    Jellyfin owns the control visibility, layout and auto-hide state. */
-html:not(.layout-tv) .osdHeader {
-  --vv-osd-line-top: 3.5em;
-}
-html:not(.layout-tv) .videoOsdBottom .osdControls {
-  -webkit-transform: none;
-  transform: none;
+.layout-tv .osdHeader {
+  --vv-osd-line-top: 9vh;
 }
 
 /* ========== Editorial look (overrides the above) ========== */
