@@ -567,3 +567,42 @@ html:has(.videoPlayerContainer) .appfooter {
     background-position: left 4% center, center, right center, center, center;
   }
 }
+
+/* ===== Preview 3 — borderless hero and consistent Home heading accents ===== */
+#homeTab .homeSectionsContainer::before {
+  --vf-hero-height: clamp(140px, 21vw, 320px);
+  height: var(--vf-hero-height);
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  /* Mask the left edge of the 3:1 artwork with a gradient aligned to
+     the image itself, then feather the top/bottom into the page. */
+  background:
+    var(--vf-brand) left 7% center / min(43%, 560px) auto no-repeat,
+    linear-gradient(180deg,#0c0c0d 0%,rgba(12,12,13,0) 14%,rgba(12,12,13,0) 80%,#0c0c0d 100%),
+    linear-gradient(90deg,#0c0c0d 0%,rgba(12,12,13,.92) 10%,rgba(12,12,13,0) 45%,rgba(12,12,13,0) 94%,rgba(12,12,13,.55) 100%) right center / calc(var(--vf-hero-height) * 3) 100% no-repeat,
+    var(--vf-backdrop) right center / auto 100% no-repeat,
+    #0c0c0d;
+}
+@media (max-width: 640px) {
+  #homeTab .homeSectionsContainer::before {
+    --vf-hero-height: 140px;
+    background-size: 52% auto, auto, calc(var(--vf-hero-height) * 3) 100%, auto 100%, auto;
+    background-position: left 4% center, center, right center, right center, center;
+  }
+}
+
+/* Jellyfin renders My Media and resume headings with padding on the
+   heading itself; Next Up and Recently Added use a padded wrapper.
+   Put the accent in the heading's text flow so it follows native
+   responsive padding, not the edge of the viewport. */
+#homeTab .homeSectionsContainer h2.sectionTitle.sectionTitle-cards.padded-left::before {
+  position: static !important;
+  display: inline-block;
+  width: 4px;
+  height: .8em;
+  vertical-align: middle;
+  margin-inline-end: .55em;
+  background: linear-gradient(180deg, var(--vv-red), var(--vv-blue));
+  border-radius: 2px;
+}
