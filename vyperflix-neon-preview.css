@@ -502,3 +502,68 @@ html:has(.videoPlayerContainer) .appfooter {
   .cardBox:hover { transform: none; }
 }
 
+
+/* ===== Preview 2: adjustments after the live desktop screenshot ===== */
+
+/* Jellyfin Web Modern toolbar (React/MUI) — retain the native server menu
+   button and its accessible text. Limit this to the header with a logo. */
+@supports selector(header:has(.MuiButton-startIcon img)) {
+  #reactRoot header:has(.MuiButton-startIcon img) {
+    background-color: #0c0c0d !important;
+    border-bottom: 2px solid transparent;
+    border-image: var(--vf-line) 1;
+  }
+  #reactRoot header .MuiButton-root:has(> .MuiButton-startIcon img) {
+    font-size: 0 !important;
+    padding: .25rem .5rem !important;
+    min-width: 0 !important;
+    flex-shrink: 0;
+  }
+  #reactRoot header .MuiButton-root:has(> .MuiButton-startIcon img) > .MuiButton-startIcon {
+    margin: 0 !important;
+  }
+  #reactRoot header .MuiButton-root > .MuiButton-startIcon img {
+    content: var(--vf-brand) !important;
+    width: 8rem !important;
+    max-width: 8rem !important;
+    height: auto !important;
+    max-height: 2.7rem !important;
+    object-fit: contain;
+  }
+  #reactRoot header:has(.MuiButton-startIcon img) .MuiButton-root:not(:has(.MuiButton-startIcon img)) {
+    border-radius: 999px;
+  }
+  #reactRoot header:has(.MuiButton-startIcon img) .MuiButton-root:not(:has(.MuiButton-startIcon img)):hover {
+    background-color: rgba(200,16,46,.19);
+  }
+  #reactRoot header:has(.MuiButton-startIcon img) .MuiButton-root[aria-current="page"],
+  #reactRoot header:has(.MuiButton-startIcon img) a[aria-current="page"] {
+    color: #fff !important;
+    background-color: rgba(200,16,46,.32);
+    border-radius: 999px;
+  }
+  @media (max-width: 640px) {
+    #reactRoot header .MuiButton-root > .MuiButton-startIcon img {
+      width: 5.5rem !important;
+      max-width: 5.5rem !important;
+      max-height: 1.85rem !important;
+    }
+  }
+}
+
+/* Hero: use the whole original artwork at its natural ratio instead of
+   stretching the 3:1 source to the much wider desktop hero. */
+#homeTab .homeSectionsContainer::before {
+  background:
+    var(--vf-brand) left 7% center / min(43%, 560px) auto no-repeat,
+    linear-gradient(90deg,#080709 0%,rgba(8,7,9,.92) 34%,rgba(8,7,9,.15) 68%,transparent 100%),
+    var(--vf-backdrop) right center / auto 100% no-repeat,
+    radial-gradient(ellipse at left bottom,#420814,transparent 60%),
+    #080709;
+}
+@media (max-width: 640px) {
+  #homeTab .homeSectionsContainer::before {
+    background-size: 52% auto, auto, auto 100%, auto, auto;
+    background-position: left 4% center, center, right center, center, center;
+  }
+}
