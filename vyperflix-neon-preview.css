@@ -606,3 +606,94 @@ html:has(.videoPlayerContainer) .appfooter {
   background: linear-gradient(180deg, var(--vv-red), var(--vv-blue));
   border-radius: 2px;
 }
+
+/* ===== Preview 4 — refined navigation and branded sign-in ===== */
+
+/* The Modern toolbar uses text Buttons for libraries/favourites and
+   toggles MuiButton-textPrimary for the current library. Keep all
+   existing navigation, menus and utility icons functional. */
+@supports selector(header:has(.MuiButton-startIcon img)) {
+  #reactRoot header:has(.MuiButton-startIcon img) a.MuiButton-root.MuiButton-text:not(:has(> .MuiButton-startIcon img)) {
+    border: 1px solid transparent;
+    color: #f5f1f4;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  #reactRoot header:has(.MuiButton-startIcon img) a.MuiButton-root.MuiButton-text:not(:has(> .MuiButton-startIcon img)):hover,
+  #reactRoot header:has(.MuiButton-startIcon img) a.MuiButton-root.MuiButton-text:not(:has(> .MuiButton-startIcon img)):focus-visible {
+    border-color: #b91c3b;
+    background: linear-gradient(115deg,#4d0919,#a50c29);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(200,16,46,.35);
+  }
+  #reactRoot header:has(.MuiButton-startIcon img) a.MuiButton-root.MuiButton-textPrimary:not(:has(> .MuiButton-startIcon img)) {
+    border-color: #ef344e;
+    background: linear-gradient(115deg,#8b0b20,#e8102f);
+    color: #fff !important;
+    box-shadow: 0 0 12px rgba(200,16,46,.45);
+  }
+  #reactRoot header:has(.MuiButton-startIcon img) a.MuiButton-root.MuiButton-text:not(:has(> .MuiButton-startIcon img)):focus-visible {
+    outline: 2px solid #ff9baa;
+    outline-offset: 2px;
+  }
+  @media (min-width: 1200px) {
+    #reactRoot header:has(.MuiButton-startIcon img) a.MuiButton-root.MuiButton-text:not(:has(> .MuiButton-startIcon img)) {
+      font-size: .95rem;
+      padding: .28rem .72rem;
+      line-height: 1.4;
+    }
+    #reactRoot header:has(.MuiButton-startIcon img) a.MuiButton-root.MuiButton-text:not(:has(> .MuiButton-startIcon img)) > .MuiButton-startIcon {
+      margin-right: .35rem;
+    }
+  }
+}
+
+/* Sign-in page: native user selection and manual login remain intact.
+   Use the right-hand emblem as a decorative backdrop, with a dark scrim
+   and a responsive logo above the existing login title. */
+#loginPage {
+  background:
+    linear-gradient(90deg,rgba(8,7,10,.80),rgba(8,7,10,.65) 55%,rgba(8,7,10,.49)),
+    var(--vf-backdrop) right center / cover no-repeat,
+    #08070a !important;
+}
+#loginPage .manualLoginForm {
+  border: 1px solid rgba(200,16,46,.75);
+  border-radius: .8rem;
+  background: rgba(13,12,17,.94);
+  box-shadow: 0 0 30px rgba(200,16,46,.25),0 0 48px rgba(149,0,138,.12);
+  box-sizing: border-box;
+  padding: clamp(1rem,3vw,1.75rem);
+}
+#loginPage .manualLoginForm::before,
+#loginPage .visualLoginForm::before {
+  content: "";
+  display: block;
+  width: min(100%, 19rem);
+  aspect-ratio: 3 / 1;
+  margin: 0 auto .8rem;
+  background: var(--vf-brand) center / contain no-repeat;
+  pointer-events: none;
+}
+#loginPage .manualLoginForm .button-submit {
+  color: #fff !important;
+  background: linear-gradient(110deg,#85081d,#e8102f) !important;
+  border: 1px solid #f43a55;
+  border-radius: .45rem;
+}
+#loginPage .manualLoginForm input:focus-visible,
+#loginPage .manualLoginForm button:focus-visible,
+#loginPage .readOnlyContent button:focus-visible {
+  outline: 2px solid #ff8e9f !important;
+  outline-offset: 2px;
+}
+
+/* Late-loaded splash branding: only effective where the client has
+   loaded custom CSS before its splash is dismissed. The early boot
+   splash and HTML favicon are outside the CSS injection lifecycle. */
+.splashLogo {
+  background-image: var(--vf-brand) !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
