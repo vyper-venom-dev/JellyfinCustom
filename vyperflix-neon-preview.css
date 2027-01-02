@@ -702,3 +702,63 @@ html:has(.videoPlayerContainer) .appfooter {
   background-repeat: no-repeat !important;
   background-position: center !important;
 }
+
+/* ===== Preview 5 — balanced profile selector and login actions ===== */
+
+/* Only synthetic user placeholders use .cardImage. Real user photos
+   live in .cardImageContainer.coveredImage and are left untouched. */
+#loginPage #divUsers .cardContent > .cardImage {
+  background: radial-gradient(ellipse at 48% 42%,#6e172d 0%,#300c1c 50%,#130e16 100%) !important;
+  color: #f5e9ef !important;
+}
+#loginPage #divUsers .cardContent > .cardImage .cardImageIcon {
+  color: #f5e9ef !important;
+}
+#loginPage #divUsers .cardText {
+  text-align: center !important;
+  color: #f5f1f4 !important;
+}
+
+/* Six across on desktop, with remaining profiles centered below.
+   Allow fewer on narrow screens; do not override scroll/focus behavior. */
+#loginPage #divUsers {
+  --vf-profile-width: 10rem;
+  --vf-profile-gap: .85rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--vf-profile-gap);
+  max-width: calc(6 * var(--vf-profile-width) + 5 * var(--vf-profile-gap));
+  margin-inline: auto;
+  padding: .4rem .25rem .9rem;
+  box-sizing: content-box;
+}
+#loginPage #divUsers > .card {
+  width: var(--vf-profile-width) !important;
+  flex: 0 0 var(--vf-profile-width);
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+@media (max-width: 640px) {
+  #loginPage #divUsers {
+    --vf-profile-width: clamp(5.5rem,26vw,8.5rem);
+    --vf-profile-gap: .5rem;
+  }
+}
+
+/* Native login actions — retain the hidden state for unavailable actions. */
+#loginPage .readOnlyContent > button,
+#loginPage .manualLoginForm button.raised {
+  background: linear-gradient(110deg,#6e0c21 0%,#c8102e 70%,#95008a 100%) !important;
+  color: #fff !important;
+  border: 1px solid rgba(238,61,89,.7);
+  border-radius: .55rem;
+  margin-top: .3rem;
+  box-shadow: 0 0 9px rgba(200,16,46,.2);
+}
+#loginPage .readOnlyContent > button:hover,
+#loginPage .manualLoginForm button.raised:hover {
+  background: linear-gradient(110deg,#a50c29,#ef2549 70%,#a2008a) !important;
+  box-shadow: 0 0 14px rgba(200,16,46,.4);
+}
