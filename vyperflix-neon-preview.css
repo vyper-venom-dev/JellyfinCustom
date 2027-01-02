@@ -813,3 +813,25 @@ html:has(.videoPlayerContainer) .appfooter {
   width: 10em !important;
   min-height: 2em;
 }
+
+/* ===== Preview 7 — one clean TV selection frame =====
+   The native .cardScalable focus border is 0.5em thick. Keep its
+   reserved spacing so remote navigation does not jump, but make
+   that inner ring transparent. Highlight our actual outer card frame. */
+.layout-tv .card:focus .cardBox:not(.visualCardBox) .cardScalable {
+  border-color: transparent !important;
+}
+.layout-tv .card.show-focus:not(.show-animation) .cardBox.visualCardBox {
+  border-width: 2px;
+}
+.layout-tv .card:focus .cardBox.visualCardBox,
+.layout-tv .card:focus .cardBox {
+  border-color: #ef364d !important;
+  box-shadow: inset 0 0 0 1px #ef364d !important;
+}
+/* A tighter crimson halo differentiates the focused poster without
+   a second oversized pink/purple ring or changes to its dimensions. */
+.layout-tv .card:focus {
+  -webkit-filter: drop-shadow(0 0 4px rgba(239,54,77,.8)) drop-shadow(0 0 8px rgba(200,16,46,.35));
+  filter: drop-shadow(0 0 4px rgba(239,54,77,.8)) drop-shadow(0 0 8px rgba(200,16,46,.35));
+}
