@@ -386,3 +386,11 @@ html:has(.videoPlayerContainer) .appfooter {
   -webkit-filter: drop-shadow(0 0 4px #ff2846) drop-shadow(0 0 14px #95008A);
   filter: drop-shadow(0 0 4px #ff2846) drop-shadow(0 0 14px #95008A);
 }
+
+/* Progress bars: crimson to pink, no blue */
+.itemProgressBarForeground,
+.mdl-slider-background-lower {
+  background: linear-gradient(90deg, #6d0513 0%, #e8102f 55%, #ff7a8a 100%) !important;
+}
+.mdl-slider::-webkit-slider-thumb,
+.sliderThumb { background: #ff5a6e !important; }
