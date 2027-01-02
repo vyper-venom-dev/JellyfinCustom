@@ -376,3 +376,13 @@ html:has(.videoPlayerContainer) .appfooter {
 .cardFooter, .cardBox > .cardText { padding-left: 10px; text-align: left !important; }
 .itemProgressBarForeground { background: var(--vv-line) !important; }
 .playedIndicator, .countIndicator { border-radius: 0; }
+
+/* Glow around the cut-corner frames (on .card so the clip doesn't cut it off) */
+.card {
+  -webkit-filter: drop-shadow(0 0 6px rgba(200, 16, 46, 0.55));
+  filter: drop-shadow(0 0 6px rgba(200, 16, 46, 0.55));
+}
+.card:hover, .card:focus {
+  -webkit-filter: drop-shadow(0 0 4px #ff2846) drop-shadow(0 0 14px #95008A);
+  filter: drop-shadow(0 0 4px #ff2846) drop-shadow(0 0 14px #95008A);
+}
